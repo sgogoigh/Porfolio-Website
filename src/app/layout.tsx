@@ -18,6 +18,14 @@ const eagleHorizon = localFont({
 export const metadata: Metadata = {
   title: 'Sunny Gogoi',
   description: 'Portfolio of Sunny Gogoi, a Software Developer, Machine Learning Engineer, and Data Scientist.',
+  icons: {
+    icon: [
+      { url: '/favicon/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon/favicon.png', type: 'image/png' },
+    ],
+    shortcut: '/favicon/favicon.png',
+    apple: '/favicon/favicon.png',
+  },
 };
 
 export default function RootLayout({

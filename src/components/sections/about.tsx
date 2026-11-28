@@ -80,6 +80,7 @@ export default function About() {
               alt={profileImage.description}
               data-ai-hint={profileImage.imageHint}
               fill
+              sizes="(min-width: 1024px) 240px, 192px"
               className="rounded-full object-cover z-10 relative border-4 border-background"
             />
           </div>
