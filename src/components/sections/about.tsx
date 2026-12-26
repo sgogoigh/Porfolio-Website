@@ -8,6 +8,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images'
 import * as Icons from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { ChevronDown, ChevronUp } from 'lucide-react'
+import SectionLink from '@/components/layout/section-link'
 
 const TechIcon = ({ icon }: { icon: string }) => {
   const IconComponent = (Icons as any)[icon];
@@ -24,7 +25,10 @@ export default function About() {
   return (
     <div className="grid h-full md:grid-cols-10 gap-6 md:gap-12 short:gap-4 items-center content-center">
       <div className="md:col-span-6 flex flex-col gap-5 short:gap-2.5">
-        <h2 className="font-headline text-4xl md:text-5xl short:text-3xl font-bold text-center">About Me</h2>
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+          <h2 className="font-headline text-4xl md:text-5xl short:text-3xl font-bold text-center">About Me</h2>
+          <SectionLink to="about" />
+        </div>
         <p className="text-sm md:text-base short:text-xs text-muted-foreground text-center md:text-left">
           I&apos;m a passionate AI &amp; ML Engineer with a knack for building efficient, scalable solutions. I thrive on turning complex problems into elegant software and uncovering insights from data to drive decision-making.
         </p>
