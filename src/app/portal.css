@@ -1,0 +1,74 @@
+/* Cross-site portal iris (docs/site-ecosystem/00-shared-foundations.md §4).
+   The rules match the "Portal" block of the satellites' shared.css, so the hub and
+   the satellites play the same transition. Plain CSS, outside Tailwind's layers. */
+:root {
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-display: var(--font-eagle-horizon), 'Space Grotesk', system-ui, sans-serif;
+}
+
+.portal-leave {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: var(--portal-ground);
+  clip-path: circle(0 at var(--px) var(--py));
+  transition: clip-path 380ms var(--ease-in-out);
+  pointer-events: all;
+}
+.portal-leave::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 2px var(--portal-ring), inset 0 0 80px color-mix(in srgb, var(--portal-ring) 35%, transparent);
+}
+.portal-leave[data-open] {
+  clip-path: circle(150vmax at var(--px) var(--py));
+}
+.portal-leave__word {
+  color: var(--portal-ink);
+  font: 600 clamp(28px, 5vw, 56px) / 1 var(--font-display, system-ui), system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 140ms linear 380ms, transform 140ms var(--ease-out) 380ms;
+}
+.portal-leave[data-open] .portal-leave__word {
+  opacity: 1;
+  transform: scale(1);
+}
+.portal-arrive {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  pointer-events: none;
+}
+/* The hub's arrival iris carries its cyan ring. */
+.portal-arrive::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 2px hsl(var(--primary)), inset 0 0 80px hsl(var(--primary) / 0.35);
+}
+html[data-arriving] .portal-arrive {
+  display: block;
+  clip-path: circle(150vmax at 50% 50%);
+  animation: portal-close 450ms var(--ease-in-out) 900ms forwards;
+}
+html[data-arriving='closing'] .portal-arrive {
+  animation: portal-close 450ms var(--ease-in-out) forwards;
+}
+@keyframes portal-close {
+  to {
+    clip-path: circle(0 at 50% 50%);
+  }
+}
+@media print {
+  .portal-leave,
+  .portal-arrive {
+    display: none !important;
+  }
+}
