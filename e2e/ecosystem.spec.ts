@@ -8,6 +8,17 @@ import { isKnownPath } from '../src/lib/registry'
 const satellites: SiteId[] = ['cv', 'projects', 'blog', 'research']
 
 async function stubSatellites(page: Page) {
+  // Chrome makes speculation-rules prefetches itself, so page.route never sees them,
+  // and a click on a hovered portal link would reuse the real response. Drop the
+  // rules here so the stubs below answer every navigation.
+  await page.addInitScript(() => {
+    new MutationObserver((records) => {
+      for (const r of records)
+        r.addedNodes.forEach((n) => {
+          if (n instanceof HTMLScriptElement && n.type === 'speculationrules') n.remove();
+        });
+    }).observe(document, { childList: true, subtree: true });
+  });
   for (const id of satellites) {
     await page.route(`${constellation[id].url}/**`, (r) =>
       r.fulfill({ contentType: 'text/html', body: `<title>${id}</title><h1>${id}</h1>` }),
@@ -169,7 +180,9 @@ test('portal is skipped under reduced motion', async ({ page, isMobile }) => {
 test('arriving from a satellite closes the iris and cleans the URL', async ({ page }) => {
   await page.goto('/?via=cv')
   await expect.poll(() => new URL(page.url()).searchParams.get('via')).toBeNull()
-  await expect(page.locator('html')).not.toHaveAttribute('data-arriving', /.+/, { timeout: 3000 })
+  // The CSS closes the cover after 900 ms on its own; the attribute itself waits for
+  // hydration, which on this heavy page can take several seconds on a loaded machine.
+  await expect(page.locator('html')).not.toHaveAttribute('data-arriving', /.+/, { timeout: 10_000 })
 })
 
 test('every link into a satellite targets a page or anchor in the registry', async ({ page }) => {
