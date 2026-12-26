@@ -46,7 +46,8 @@ firestore-debug.log
 
 AGENTS.md 
 CLAUDE.md 
-CODEX.md/test-results/
+CODEX.md
+/test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
