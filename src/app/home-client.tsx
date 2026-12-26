@@ -18,7 +18,7 @@ import GutterArt from '@/components/layout/gutter-art'
 
 type SectionId = typeof sections[number]['id'];
 
-export default function Home() {
+export default function HomeClient({ ossMerged = null }: { ossMerged?: number | null }) {
   const [activeSection, setActiveSection] = useState<SectionId>('home')
   const [isScrolled, setIsScrolled] = useState(false)
   
@@ -87,7 +87,7 @@ export default function Home() {
     home: <Hero />,
     about: <About />,
     experience: <Experience />,
-    projects: <Projects />,
+    projects: <Projects ossMerged={ossMerged} />,
     certifications: <Certifications />,
     connect: <Connect />,
   };
