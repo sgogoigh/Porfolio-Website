@@ -25,6 +25,10 @@ export default {
         // decorating starts at about 1360px. Below that the art would be all
         // tail and no shape, so it is not rendered.
         gutter: '1360px',
+        // The header nav is a fixed width, so the Explore launcher only fits beside
+        // it from 880px (Tailwind 3 drops arbitrary min-[…] variants once a raw
+        // screen such as `short` exists, hence a named screen).
+        launcher: '880px',
       },
       fontFamily: {
         body: ['Inter', 'sans-serif'],

@@ -14,8 +14,9 @@ const HOVER_CLOSE_MS = 200
  * "Explore" launcher in the header (docs/site-ecosystem/01 §①). Absolutely
  * positioned, so the centred nav does not move. Opens on hover after 120 ms, and
  * on click or Enter; Esc closes it and returns focus to the trigger (Radix).
- * Dots and label from lg, dots only at md, absent below md (the mobile Sheet has
- * its own "Elsewhere" group instead).
+ * Dots and label from lg; dots only from 880 px, where the fixed-width nav first
+ * leaves room beside it; absent below that. Under md the mobile Sheet has its own
+ * "Elsewhere" group, and the footer row links every site at all widths.
  */
 export default function ExploreLauncher() {
   const [open, setOpen] = useState(false)
@@ -45,7 +46,7 @@ export default function ExploreLauncher() {
 
   return (
     <div
-      className="absolute right-4 top-1/2 hidden -translate-y-1/2 md:block"
+      className="absolute right-4 top-1/2 hidden -translate-y-1/2 launcher:block"
       onPointerEnter={hover(true)}
       onPointerLeave={hover(false)}
     >
