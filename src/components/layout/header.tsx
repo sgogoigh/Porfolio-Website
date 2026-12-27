@@ -14,6 +14,8 @@ import {
 import { Button } from '@/components/ui/button'
 import { Menu } from 'lucide-react'
 import { smoothScrollToSection } from '@/lib/smooth-scroll'
+import ExploreLauncher from './explore-launcher'
+import ElsewhereLinks from './elsewhere-links'
 
 type HeaderProps = {
   activeSection: string;
@@ -71,6 +73,9 @@ const Header = React.forwardRef<HTMLElement, HeaderProps>(({ activeSection, isSc
           </ul>
         </nav>
 
+        {/* Explore launcher: absolutely positioned, so the nav above stays centred. */}
+        <ExploreLauncher />
+
         {/* Mobile Navigation */}
         <div className="md:hidden flex-grow flex justify-end">
           {isClient && (
@@ -104,6 +109,15 @@ const Header = React.forwardRef<HTMLElement, HeaderProps>(({ activeSection, isSc
                     </SheetClose>
                   ))}
                 </nav>
+                <div className="mt-8 border-t border-white/10 pt-6">
+                  <p className="font-code text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Elsewhere</p>
+                  <nav aria-label="Other sites by Sunny Gogoi">
+                    <ElsewhereLinks
+                      className="mt-4 flex-col gap-4 text-base font-medium"
+                      onNavigate={() => setIsSheetOpen(false)}
+                    />
+                  </nav>
+                </div>
               </SheetContent>
             </Sheet>
           )}

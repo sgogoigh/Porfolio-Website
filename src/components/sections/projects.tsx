@@ -8,6 +8,7 @@ import { projects as allProjects, techStack } from '@/lib/data'
 import { PlaceHolderImages } from '@/lib/placeholder-images'
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import ProjectLinks from './project-links'
 
 const CARD_W = 320;   // w-80
 const CARD_GAP = 24;  // gap-6
@@ -195,7 +196,7 @@ const ProjectCard = ({ project, isHovered, anyHovered, hoverScale, onHover }: Pr
   )
 }
 
-export default function Projects() {
+export default function Projects({ ossMerged = null }: { ossMerged?: number | null }) {
   const [activeCategory, setActiveCategory] = useState<Category>('AI/ML')
   const rowRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
@@ -259,6 +260,7 @@ export default function Projects() {
     <div className="flex h-full flex-col items-center justify-center gap-6 short:gap-3 w-full">
       <h2 className="font-headline text-4xl md:text-5xl short:text-3xl font-bold">Projects</h2>
 
+      <div className="flex flex-wrap items-center justify-center gap-3">
       <div className="flex gap-2 p-1 rounded-full bg-input/50 border border-white/10">
         {(['AI/ML', 'Research'] as Category[]).map(category => (
           <Button
@@ -273,6 +275,9 @@ export default function Projects() {
             {category}
           </Button>
         ))}
+      </div>
+      {/* On short viewports the chips ride in the tabs row, so the section gains no height. */}
+      <ProjectLinks category={activeCategory} ossMerged={ossMerged} className="hidden short:flex" />
       </div>
 
       {/* Zero-height probe: reports the width available to the row without being
@@ -311,6 +316,8 @@ export default function Projects() {
         <ScrollArrow side="left" show={canScrollLeft} onClick={() => scrollByCard(-1)} />
         <ScrollArrow side="right" show={canScrollRight} onClick={() => scrollByCard(1)} />
       </div>
+
+      <ProjectLinks category={activeCategory} ossMerged={ossMerged} className="flex h-10 mt-2 short:hidden" />
     </div>
   )
 }

@@ -1,3 +1,6 @@
+import { constellation, siteHref } from './constellation';
+import { deepPath } from './registry';
+
 export const sections = [
   { id: 'home', title: 'Home' },
   { id: 'about', title: 'About Me' },
@@ -30,6 +33,37 @@ export const socialLinks = [
   { id: 'github', label: 'GitHub', url: 'https://github.com/sgogoigh' },
   { id: 'twitter', label: 'Twitter', url: 'https://x.com/sunnygogoi' },
 ];
+
+/**
+ * The other sites. Every redirect link on the portfolio reads from here, and the
+ * URLs themselves come from constellation.ts (identical in all five repos), so a
+ * domain change is a one-line edit there. Order is fixed: it is the order of the
+ * dots in the Explore launcher and the footer row.
+ */
+export const ecosystem = (['cv', 'projects', 'blog', 'research'] as const).map((id) => ({
+  id,
+  ...constellation[id],
+}));
+
+export type EcosystemId = (typeof ecosystem)[number]['id'];
+
+/** Deep links into the satellites, keyed by the portfolio section they extend. */
+export const deepLinks = {
+  about: { site: 'cv', path: deepPath.anchor('cv', 'summary'), label: 'Full CV' },
+  experience: { site: 'cv', path: deepPath.anchor('cv', 'timeline'), label: 'Full timeline' },
+  certifications: { site: 'cv', path: deepPath.anchor('cv', 'credentials'), label: 'All credentials' },
+  projectsAiMl: { site: 'projects', path: '/', label: 'All projects' },
+  projectsResearch: { site: 'research', path: '/papers', label: 'Papers & experiments' },
+  openSource: { site: 'projects', path: '/reef', label: 'Open source' },
+} as const satisfies Record<string, { site: EcosystemId; path: string; label: string }>;
+
+export type DeepLinkKey = keyof typeof deepLinks;
+
+/** Absolute URL for a deep link, e.g. https://cv.sunnygogoi.in/#timeline */
+export function deepLinkHref(key: DeepLinkKey): string {
+  const { site, path } = deepLinks[key];
+  return siteHref(site, path);
+}
 
 export const education = {
   college: 'Vellore Institute of Technology, Vellore',

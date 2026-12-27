@@ -4,13 +4,17 @@ import { Button } from '@/components/ui/button'
 import { certifications } from '@/lib/data'
 import { ArrowUpRight, BadgeCheck } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import SectionLink from '@/components/layout/section-link'
 
 export default function Certifications() {
   const hasOddCount = certifications.length % 2 === 1;
 
   return (
     <div className="flex h-full flex-col items-center justify-center gap-6 w-full">
-      <h2 className="font-headline text-4xl md:text-5xl font-bold">Certifications</h2>
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+        <h2 className="font-headline text-4xl md:text-5xl font-bold">Certifications</h2>
+        <SectionLink to="certifications" />
+      </div>
 
       <div className="grid w-full max-w-5xl grid-cols-1 gap-4 md:grid-cols-2">
         {certifications.map((cert, index) => {

@@ -1,7 +1,7 @@
 import React from 'react'
 import { Mail, Linkedin, Github, Twitter } from 'lucide-react'
 import { socialLinks } from '@/lib/data'
-import { cn } from '@/lib/utils'
+import ElsewhereLinks from './elsewhere-links'
 
 const iconMap = {
   email: Mail,
@@ -33,6 +33,11 @@ export default function Footer() {
         <p className="text-sm text-muted-foreground">
           © {new Date().getFullYear()} Sunny Gogoi — Built with ❤️ using modern web technologies.
         </p>
+        {/* Elsewhere: every other site, as plain links that work without JavaScript. */}
+        <nav aria-label="Other sites by Sunny Gogoi" className="flex flex-col items-center gap-1.5 md:flex-row md:gap-4">
+          <span className="font-code text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Elsewhere</span>
+          <ElsewhereLinks className="flex-wrap justify-center gap-x-4 gap-y-1 text-sm" />
+        </nav>
         <div className="flex items-center gap-2">
           {socialLinks.map(link => {
             const IconComponent = iconMap[link.id as keyof typeof iconMap];

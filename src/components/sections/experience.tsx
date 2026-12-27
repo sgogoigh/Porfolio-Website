@@ -6,6 +6,7 @@ import { experience } from '@/lib/data'
 import { Button } from '@/components/ui/button'
 import { ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import SectionLink from '@/components/layout/section-link'
 
 type ExperienceItemProps = {
   item: typeof experience[0];
@@ -58,7 +59,10 @@ export default function Experience() {
 
   return (
     <div className="flex h-full flex-col items-center justify-center gap-6 short:gap-3 w-full">
-      <h2 className="font-headline text-4xl md:text-5xl short:text-3xl font-bold text-center">Experience</h2>
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+        <h2 className="font-headline text-4xl md:text-5xl short:text-3xl font-bold text-center">Experience</h2>
+        <SectionLink to="experience" />
+      </div>
       <div className="relative w-full max-w-3xl">
         <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-border md:-translate-x-1/2"></div>
         {experience.map((item, index) => (
