@@ -4,6 +4,7 @@ import './globals.css';
 import './portal.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from "@/components/ui/toaster"
+import { Analytics } from '@vercel/analytics/next';
 import { BOOT_SCRIPT } from '@/lib/motion-boot';
 import { Portal } from '@/components/shared/portal';
 import { SpeculationRules } from '@/components/shared/speculation-rules';
@@ -54,6 +55,7 @@ export default function RootLayout({
         {/* Colour iris for links to the other sites (data-portal), and prefetch on hover. */}
         <Portal current="portfolio" />
         <SpeculationRules />
+        <Analytics />
       </body>
     </html>
   );
