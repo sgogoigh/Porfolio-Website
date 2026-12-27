@@ -8,17 +8,6 @@ import { isKnownPath } from '../src/lib/registry'
 const satellites: SiteId[] = ['cv', 'projects', 'blog', 'research']
 
 async function stubSatellites(page: Page) {
-  // Chrome makes speculation-rules prefetches itself, so page.route never sees them,
-  // and a click on a hovered portal link would reuse the real response. Drop the
-  // rules here so the stubs below answer every navigation.
-  await page.addInitScript(() => {
-    new MutationObserver((records) => {
-      for (const r of records)
-        r.addedNodes.forEach((n) => {
-          if (n instanceof HTMLScriptElement && n.type === 'speculationrules') n.remove();
-        });
-    }).observe(document, { childList: true, subtree: true });
-  });
   for (const id of satellites) {
     await page.route(`${constellation[id].url}/**`, (r) =>
       r.fulfill({ contentType: 'text/html', body: `<title>${id}</title><h1>${id}</h1>` }),

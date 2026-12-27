@@ -16,6 +16,10 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: 'retain-on-failure',
+    // Tests must never reach the live sites. page.route stubs them, but Chrome's own
+    // speculation-rules prefetch bypasses page.route, so the domain is also made
+    // unresolvable for the test browser (routes intercept before DNS, so stubs still work).
+    launchOptions: { args: ['--host-resolver-rules=MAP sunnygogoi.in ~NOTFOUND, MAP *.sunnygogoi.in ~NOTFOUND'] },
   },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], channel, viewport: { width: 1440, height: 900 } } },
